@@ -333,10 +333,11 @@ class NonNeuralTrainer(Trainer):
         print(results)
 
 if __name__ == "__main__":
+
     trainer_defaults = dict(
-        accelerator="cuda",
+        accelerator="auto",
         num_sanity_val_steps=0,
-        gpus=-1,
+        devices="auto",
     )
     if os.path.isfile("lightning_config.yaml"):
         os.remove("lightning_config.yaml")

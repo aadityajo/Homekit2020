@@ -83,7 +83,7 @@ class SensingModel(pl.LightningModule):
         
     def training_step(self, batch, batch_idx) -> Union[int, Dict[str, Union[Tensor, Dict[str, Tensor]]]]:
 
-        x = batch["inputs_embeds"].type(torch.cuda.FloatTensor)
+        x = batch["inputs_embeds"].float()
         y = batch["label"]
 
         loss,preds = self.forward(x,y)
@@ -154,7 +154,7 @@ class SensingModel(pl.LightningModule):
         super().on_validation_epoch_end()
     
     def predict_step(self, batch: Any) -> Any:
-        x = batch["inputs_embeds"].type(torch.cuda.FloatTensor)
+        x = batch["inputs_embeds"].float()
         y = batch["label"]
 
         with torch.no_grad():
@@ -167,7 +167,7 @@ class SensingModel(pl.LightningModule):
 
     def test_step(self, batch, batch_idx) -> Union[int, Dict[str, Union[Tensor, Dict[str, Tensor]]]]:
 
-        x = batch["inputs_embeds"].type(torch.cuda.FloatTensor)
+        x = batch["inputs_embeds"].float()
         y = batch["label"]
         dates = batch["end_date_str"]
         participant_ids = batch["participant_id"]
@@ -206,7 +206,7 @@ class SensingModel(pl.LightningModule):
         super().on_validation_epoch_end()
 
     def validation_step(self, batch, batch_idx) -> Union[int, Dict[str, Union[Tensor, Dict[str, Tensor]]]]:
-        x = batch["inputs_embeds"].type(torch.cuda.FloatTensor)
+        x = batch["inputs_embeds"].float()
         y = batch["label"]
         
         loss,preds = self.forward(x,y)
@@ -236,6 +236,7 @@ class SensingModel(pl.LightningModule):
                 'frequency': 1,
                 'reduce_on_plateau': False,
                 'monitor': 'val_loss',
+                'strict': False,
             }
         ]
 
@@ -290,6 +291,7 @@ class NonNeuralMixin(object):
                 'scheduler': lr_scheduler,
                 'interval': 'epoch',
                 'frequency': 1,
+                'strict': False,
             }
         ]
 

@@ -351,20 +351,26 @@ class ActivityTask(Task):
 
     def train_dataloader(self):
         if self.train_url:
+            logger.info(f"Creating train reader for {self.train_url}")
             return PetastormDataLoader(make_reader(self.train_url,transform_spec=self.get_transform_spec(),
                                                    predicate=self.predicate),
                                        batch_size=self.batch_size)
 
     def val_dataloader(self):
         if self.val_url:
+            logger.info(f"Creating val reader for {self.val_url}")
             return PetastormDataLoader(make_reader(self.val_url,transform_spec=self.get_transform_spec(),
                                                    predicate=self.predicate),
-                                       batch_size=self.batch_size)
+                                       batch_size=self.batch_size,
+                                       num_workers=0)
     def test_dataloader(self):
         if self.test_url:
+            logger.info(f"Creating test reader for {self.test_url}")
+            # TODO: Handle shards correctly if needed
             return PetastormDataLoader(make_reader(self.test_url,transform_spec=self.get_transform_spec(),
                                                    predicate=self.predicate),
-                                       batch_size=self.batch_size)
+                                       batch_size=self.batch_size,
+                                       num_workers=0)
 
 
     def get_train_dataset(self):

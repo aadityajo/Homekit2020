@@ -103,7 +103,7 @@ class MaskedCNNToTransformerClassifier(CNNToTransformerClassifier):
 
     def training_step(self, batch, batch_idx) -> Union[int, Dict[str, Union[torch.Tensor, Dict[str, torch.Tensor]]]]:
 
-        x = batch["inputs_embeds"].type(torch.cuda.FloatTensor)
+        x = batch["inputs_embeds"].float()
         y = batch["label"]
 
         if self.mask_train:
@@ -126,7 +126,7 @@ class MaskedCNNToTransformerClassifier(CNNToTransformerClassifier):
         return {"loss": loss, "preds": preds, "labels":y}
 
     def validation_step(self, batch, batch_idx) -> Union[int, Dict[str, Union[torch.Tensor, Dict[str, torch.Tensor]]]]:
-        x = batch["inputs_embeds"].type(torch.cuda.FloatTensor)
+        x = batch["inputs_embeds"].float()
         y = batch["label"]
 
 
@@ -149,7 +149,7 @@ class MaskedCNNToTransformerClassifier(CNNToTransformerClassifier):
 
     def test_step(self, batch, batch_idx) -> Union[int, Dict[str, Union[torch.Tensor, Dict[str, torch.Tensor]]]]:
 
-        x = batch["inputs_embeds"].type(torch.cuda.FloatTensor)
+        x = batch["inputs_embeds"].float()
         y = batch["label"]
         dates = batch["end_date_str"]
         participant_ids = batch["participant_id"]
@@ -178,7 +178,7 @@ class WeakCNNToTransformerClassifier(CNNToTransformerClassifier):
 
     def training_step(self, batch, batch_idx) -> Union[int, Dict[str, Union[torch.Tensor, Dict[str, torch.Tensor]]]]:
 
-        x = batch["inputs_embeds"].type(torch.cuda.FloatTensor)
+        x = batch["inputs_embeds"].float()
         y = batch["label"]
         y_bar = batch["weak_label"].float()
 

@@ -143,9 +143,9 @@ class TorchMetricClassification(MetricCollection):
         metrics = {}
 
         if bootstrap_samples:
-            roc_auc = BootStrapper(torchmetrics.AUROC(), quantile=torch.tensor([0.975, 0.025], device="cuda"),
+            roc_auc = BootStrapper(torchmetrics.AUROC(), quantile=torch.tensor([0.975, 0.025], device="cpu"),
                                    num_bootstraps=bootstrap_samples)
-            pr_auc = BootStrapper(TorchPrecisionRecallAUC(), quantile=torch.tensor([0.975, 0.025], device="cuda"),
+            pr_auc = BootStrapper(TorchPrecisionRecallAUC(), quantile=torch.tensor([0.975, 0.025], device="cpu"),
                                   num_bootstraps=bootstrap_samples)
         else:    
             roc_auc = torchmetrics.AUROC()  
